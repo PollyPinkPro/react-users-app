@@ -1,0 +1,415 @@
+/* =========================
+   RESET
+========================= */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* =========================
+   APP LAYOUT
+========================= */
+.light,
+.dark {
+  min-height: 100vh;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.light {
+  background: #ffffff;
+  color: #111;
+}
+
+.dark {
+  background: #111;
+  color: #ffffff;
+}
+
+h1 {
+  margin-bottom: 20px;
+}
+
+/* =========================
+   TOOLBAR
+========================= */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.theme-btn {
+  font-size: 24px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* =========================
+   INPUTS
+========================= */
+
+/* =========================
+   BUTTONS
+========================= */
+button {
+  border-radius: 6px;
+} 
+
+input,
+select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.add-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-bar input {
+  width: 220px;
+}
+
+/* =========================
+   TABLE TOP CONTROLS
+========================= */
+.table-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+/* =========================
+   BULK ACTIONS
+========================= */
+.bulk-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.bulk-delete-btn {
+  padding: 10px 14px;
+  border: none;
+  background: #e74c3c;
+  color: white;
+  cursor: pointer;
+}
+
+.bulk-delete-btn:hover {
+  opacity: 0.9;
+}
+
+/* =========================
+   TABLE CONTAINER
+========================= */
+.table-container {
+  height: 700px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: white;
+}
+
+.dark .table-container {
+  background: #181818;
+  border-color: #333;
+}
+
+/* =========================
+   TABLE
+========================= */
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+/* =========================
+   HEADER
+========================= */
+.users-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #f5f5f5;
+  padding: 14px;
+  text-align: left;
+  border-bottom: 2px solid #ccc;
+}
+
+.dark .users-table thead th {
+  background: #222;
+  border-bottom-color: #444;
+}
+
+/* Sortable headers */
+.users-table th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.users-table th.sortable:hover {
+  background: #ececec;
+}
+
+/* =========================
+   CELLS
+========================= */
+.users-table th,
+.users-table td {
+  padding: 14px;
+  border-right: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+}
+
+.users-table th:last-child,
+.users-table td:last-child {
+  border-right: none;
+}
+
+/* =========================
+   COLUMN WIDTHS
+========================= */
+.users-table th:nth-child(1),
+.users-table td:nth-child(1) {
+  width: 60px;
+}
+
+.users-table th:nth-child(2),
+.users-table td:nth-child(2) {
+  width: auto;
+}
+
+.users-table th:nth-child(3),
+.users-table td:nth-child(3) {
+  width: 250px;
+}
+
+/* =========================
+   ROWS
+========================= */
+.users-table tbody tr:nth-child(even) {
+  background: #fafafa;
+}
+
+.users-table tbody tr:hover {
+  background: #eef6ff;
+}
+
+.dark .users-table tbody tr:nth-child(even) {
+  background: #1b1b1b;
+}
+
+.dark .users-table tbody tr:hover {
+  background: #222;
+}
+
+/* =========================
+   CHECKBOX COLUMN
+========================= */
+.checkbox-cell {
+  width: 50px;
+  text-align: center;
+}
+
+/* =========================
+   ACTION BUTTONS
+========================= */
+.actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.actions button {
+  padding: 8px 12px;
+  border: none;
+  cursor: pointer;
+  color: white;
+  transition: 0.2s ease;
+}
+
+.edit-btn {
+  background: #3498db;
+}
+
+.save-btn {
+  background: #2ecc71;
+}
+
+.delete-btn {
+  background: #e74c3c;
+}
+
+.cancel-btn {
+  background: #888;
+}
+
+.actions button:hover {
+  opacity: 0.85;
+}
+
+/* =========================
+   PAGINATION
+========================= */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.pagination button {
+  padding: 8px 14px;
+  border: 1px solid #ccc;
+  background: white;
+  cursor: pointer;
+}
+
+.pagination button:hover {
+  background: #f5f5f5;
+}
+
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.active-page {
+  background: #3498db !important;
+  color: white;
+  border-color: #3498db;
+}
+
+/* =========================
+   STATES
+========================= */
+.loading {
+  color: blue;
+  font-size: 18px;
+  margin: 20px 0;
+}
+
+.empty-state {
+  margin-top: 20px;
+  padding: 20px;
+  text-align: center;
+  border: 1px dashed gray;
+  border-radius: 10px;
+  opacity: 0.7;
+}
+
+.error-state {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid red;
+  border-radius: 10px;
+}
+
+.error {
+  margin-top: 6px;
+  color: red;
+  font-size: 14px;
+}
+
+/* =========================
+   CONFIRM MODAL
+========================= */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: rgba(0, 0, 0, 0.5);
+
+  z-index: 1000;
+}
+
+.confirm-modal {
+  width: 420px;
+  max-width: 90%;
+
+  background: white;
+  color: black;
+
+  border-radius: 12px;
+
+  padding: 24px;
+
+  box-shadow: 0 10px 30px rgba(0,0,0,.3);
+}
+
+.dark .confirm-modal {
+  background: #222;
+  color: white;
+}
+
+.confirm-modal h2 {
+  margin-top: 0;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+
+  margin-top: 24px;
+}
+
+/* =========================
+   TOAST
+========================= */
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 14px;
+  border-radius: 8px;
+  color: white;
+  z-index: 999;
+}
+
+.toast.success {
+  background: green;
+}
+
+.toast.error {
+  background: red;
+}
+
+.toast.info {
+  background: blue;
+}
+
+.row-selected {
+  background: #e8f4ff !important;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dark .users-table tbody tr:hover {
+  background: #2a2a2a;
+}
